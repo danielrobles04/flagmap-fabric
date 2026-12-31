@@ -1,0 +1,5 @@
+// Root project. Everything is built by :fabric, which also compiles the core/ and common/ sources.
+plugins {
+    id 'fabric-loom' version "${loom_version}" apply false
+    id 'base'
+}

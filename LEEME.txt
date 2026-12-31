@@ -1,0 +1,27 @@
+FlagMap para Minecraft Java 1.21.1 (Fabric)
+
+GENERAR EL MOD (Windows)
+1. Instala Java: https://adoptium.net  -> Temurin 21 (LTS), Windows x64, instalador .msi.
+   En el instalador activa "Set JAVA_HOME variable" y "Add to PATH".
+2. Descomprime este zip en C:\flagmap  (dentro debes ver gradlew.bat).
+3. Abre la carpeta C:\flagmap, haz clic en la barra de direcciones, escribe  cmd  y pulsa Enter.
+4. Escribe:   gradlew.bat build
+   La primera vez descarga Minecraft y herramientas: necesita internet y puede tardar varios minutos.
+5. Si termina con BUILD SUCCESSFUL, tu mod es:
+   C:\flagmap\build\libs\flagmap-fabric-1.0.0+1.21.1.jar   (NO el que termina en -sources)
+   Si termina con BUILD FAILED, copia todo el texto rojo y envíaselo a Claude.
+
+INSTALAR EN EL JUEGO
+1. Abre Minecraft Launcher y juega la versión 1.21.1 una vez.
+2. Descarga el instalador de Fabric desde https://fabricmc.net/use/installer/ , elige 1.21.1 e Install.
+3. Descarga "Fabric API" para 1.21.1 desde https://modrinth.com/mod/fabric-api
+4. Pulsa Windows+R, escribe  %appdata%\.minecraft  y crea (si no existe) la carpeta  mods.
+5. Copia ahí los DOS .jar: el de FlagMap y el de Fabric API.
+6. En el launcher elige el perfil "fabric-loader-1.21.1" y juega. Haz primero una copia de tus mundos.
+
+CONTROLES
+M = gestionar puntos y ajustes   B = crear punto donde estás   Z = zoom del minimapa
+Bandera: 2 palos + 1 lana (cualquier color), o en el inventario creativo, pestaña Herramientas.
+Clic derecho con un tinte: cambia el color. Clic derecho con la mano vacía: abre el menú.
+Color HEX libre: en el menú, escribe el código y pulsa Guardar.
+En multijugador, el mod debe estar en el servidor y en cada jugador.

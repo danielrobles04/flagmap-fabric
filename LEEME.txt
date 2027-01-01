@@ -20,8 +20,9 @@ INSTALAR EN EL JUEGO
 6. En el launcher elige el perfil "fabric-loader-1.21.1" y juega. Haz primero una copia de tus mundos.
 
 CONTROLES
-M = gestionar puntos y ajustes   B = crear punto donde estás   Z = zoom del minimapa
-Bandera: 2 palos + 1 lana (cualquier color), o en el inventario creativo, pestaña Herramientas.
-Clic derecho con un tinte: cambia el color. Clic derecho con la mano vacía: abre el menú.
-Color HEX libre: en el menú, escribe el código y pulsa Guardar.
-En multijugador, el mod debe estar en el servidor y en cada jugador.
+Mantener B = plantar bandera donde estás (gratis e ilimitado, en cualquier modo).
+Z = zoom del minimapa.
+Clic derecho en una bandera con la mano vacía: editar nombre, color (tintes / HEX), haz y ajustes del minimapa.
+Clic derecho con un tinte: cambia el color.
+Las banderas no son un objeto: no hay receta. Al romperlas no sueltan nada.
+En multijugador, el mod debe estar en el servidor y en cada jugador (misma versión).

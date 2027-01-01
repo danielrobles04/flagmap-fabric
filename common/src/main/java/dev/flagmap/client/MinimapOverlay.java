@@ -157,19 +157,20 @@ final class MinimapOverlay {
 
     static void info(DrawContext context, MinecraftClient mc, int x, int y) {
         BlockPos pos = mc.player.getBlockPos();
-        context.drawCenteredTextWithShadow(mc.textRenderer,
-            pos.getX() + ", " + pos.getY() + ", " + pos.getZ(), x, y, 0xFFFFFF);
+        onScreen(context, mc, pos.getX() + ", " + pos.getY() + ", " + pos.getZ(), x, y, 0xFFFFFF);
         String biome = mc.world.getBiome(pos).getKey()
             .map(key -> net.minecraft.text.Text.translatable("biome." + key.getValue().getNamespace() + "."
                 + key.getValue().getPath()).getString())
             .orElse("?");
-        context.drawCenteredTextWithShadow(mc.textRenderer, biome, x, y + 10, 0xC8E6A0);
+        onScreen(context, mc, biome, x, y + 10, 0xC8E6A0);
         String line = Inspector.line(mc);
-        if (line != null) {
-            // Keep long lines on screen in the corners.
-            int half = mc.textRenderer.getWidth(line) / 2 + 2;
-            int lx = Math.max(half, Math.min(context.getScaledWindowWidth() - half, x));
-            context.drawCenteredTextWithShadow(mc.textRenderer, line, lx, y + 20, 0xFFFFFF);
-        }
+        if (line != null) onScreen(context, mc, line, x, y + 20, 0xFFFFFF);
+    }
+
+    /** Centred text, pushed sideways when needed so it never leaves the screen. */
+    private static void onScreen(DrawContext context, MinecraftClient mc, String text, int x, int y, int color) {
+        int half = mc.textRenderer.getWidth(text) / 2 + 2;
+        int clamped = Math.max(half, Math.min(context.getScaledWindowWidth() - half, x));
+        context.drawCenteredTextWithShadow(mc.textRenderer, text, clamped, y, color);
     }
 }

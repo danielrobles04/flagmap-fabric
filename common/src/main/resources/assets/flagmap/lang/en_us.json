@@ -1,9 +1,0 @@
-{
-  "block.flagmap.flag": "Flag",
-  "screen.flagmap.title": "Flags and waypoints",
-  "screen.flagmap.name": "Name",
-  "key.flagmap.manage": "Manage waypoints",
-  "key.flagmap.zoom": "Zoom minimap",
-  "key.flagmap.add": "Add waypoint here",
-  "category.flagmap": "FlagMap"
-}

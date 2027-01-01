@@ -1,9 +1,0 @@
-{
-  "block.flagmap.flag": "Bandera",
-  "screen.flagmap.title": "Banderas y puntos",
-  "screen.flagmap.name": "Nombre",
-  "key.flagmap.manage": "Gestionar puntos",
-  "key.flagmap.zoom": "Zoom del minimapa",
-  "key.flagmap.add": "Crear punto aquí",
-  "category.flagmap": "FlagMap"
-}

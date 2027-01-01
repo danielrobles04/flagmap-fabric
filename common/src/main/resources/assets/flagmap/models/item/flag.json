@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "flagmap:item/flag_pole",
-    "layer1": "flagmap:item/flag_cloth"
-  }
-}

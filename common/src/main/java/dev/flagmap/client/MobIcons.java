@@ -38,9 +38,9 @@ final class MobIcons {
         new Part(6, 6, 2, 4, 3, 0),       // horns
         new Part(6, 6, 2, 4, 11, 0),
         new Part(128, 46, 16, 16, 0, 4),  // head
-        new Part(192, 60, 12, 5, 2, 11),  // upper lip
-        new Part(116, 4, 2, 2, 3, 9),     // nostrils
-        new Part(116, 4, 2, 2, 11, 9),
+        new Part(192, 60, 12, 5, 2, 11, true),  // upper lip
+        new Part(116, 4, 2, 2, 3, 9, true),     // nostrils
+        new Part(116, 4, 2, 2, 11, 9, true),
         new Part(192, 81, 12, 4, 2, 16)); // jaw
     private static final Icon WITHER = new Icon(64, 64, 24, 10, 0.65f,
         new Part(38, 6, 6, 6, 0, 4),      // side heads
@@ -52,7 +52,11 @@ final class MobIcons {
         new Part(12, 40, 2, 12, 14, 2),
         new Part(28, 52, 12, 2, 2, 0),    // top and bottom
         new Part(28, 52, 12, 2, 2, 14),
-        new Part(9, 1, 2, 2, 7, 7));      // eye
+        new Part(9, 1, 2, 2, 7, 7),       // eye
+        new Part(2, 2, 2, 2, 0, 0),       // spikes
+        new Part(2, 2, 2, 2, 14, 0),
+        new Part(2, 2, 2, 2, 0, 14),
+        new Part(2, 2, 2, 2, 14, 14));
 
     private static final Icon HORSE = new Icon(64, 64, 6, 11, 0.9f,
         new Part(20, 17, 2, 3, 0, 0),     // ears
@@ -112,8 +116,8 @@ final class MobIcons {
         for (Part p : icon.parts()) {
             if (!p.raised()) {
                 part(context, texture, icon, p, p.u(), p.v());
-                // Horse markings cover the same areas as the coat.
-                if (icon == HORSE) {
+                // Horse markings and warden glow use the same areas as the base texture.
+                if (icon != VILLAGER) {
                     for (Identifier layer : layers) part(context, layer, icon, p, p.u(), p.v());
                 }
                 // Clothes and hat go right after the head, so the nose stays on top.
@@ -129,7 +133,7 @@ final class MobIcons {
             if (!p.raised()) continue;
             shadow(context, p);
             part(context, texture, icon, p, p.u(), p.v());
-            if (icon == HORSE) {
+            if (icon != VILLAGER) {
                 for (Identifier layer : layers) part(context, layer, icon, p, p.u(), p.v());
             }
         }
@@ -175,7 +179,11 @@ final class MobIcons {
             default -> { return 0; }
         }
         int halfH = (int) Math.ceil(icon.height() * icon.scale() * shrink / 2);
-        draw(context, icon, Identifier.ofVanilla(path), x, y, shrink, List.of());
+        List<Identifier> glow = icon != WARDEN ? List.of() : List.of(
+            Identifier.ofVanilla("textures/entity/warden/warden_bioluminescent_layer.png"),
+            Identifier.ofVanilla("textures/entity/warden/warden_pulsating_spots_1.png"),
+            Identifier.ofVanilla("textures/entity/warden/warden_pulsating_spots_2.png"));
+        draw(context, icon, Identifier.ofVanilla(path), x, y, shrink, glow);
         if (icon == DRAGON) { // glowing eyes live in their own texture
             Icon eyes = new Icon(256, 256, DRAGON.width(), DRAGON.height(), DRAGON.scale(),
                 new Part(128, 46, 16, 16, 0, 4));

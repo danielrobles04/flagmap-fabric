@@ -1,5 +1,6 @@
 package dev.flagmap.client;
 
+import java.util.List;
 import dev.flagmap.core.Colors;
 import dev.flagmap.core.MinimapMath;
 import dev.flagmap.core.Waypoint;
@@ -10,6 +11,7 @@ import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.util.DefaultSkinHelper;
 import net.minecraft.client.util.SkinTextures;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.passive.HorseEntity;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.Registries;
@@ -68,7 +70,7 @@ final class MinimapOverlay {
                 half = 2;
             } else {
                 Identifier texture = mc.getEntityRenderDispatcher().getRenderer(e).getTexture(e);
-                half = MobIcons.draw(context, icon, texture, x, y, shrink);
+                half = MobIcons.draw(context, icon, texture, x, y, shrink, layers(e));
             }
             if (pet) label(context, mc, Inspector.petName(e), x, y - Math.round(half) - 6);
         }
@@ -86,7 +88,7 @@ final class MinimapOverlay {
 
         if (!ClientState.radarDimension.equals(dimension)) return;
 
-        // Bosses: thin red outline and name, also on the rim.
+        // Bosses: head and name, also on the rim.
         for (ClientState.Contact b : ClientState.BOSSES) {
             MinimapMath.Marker m = MinimapMath.project(b.x() - originX, b.z() - originZ, zoom, angle, radius);
             int x = Math.round(cx + m.x()), y = Math.round(cy + m.y());
@@ -115,6 +117,28 @@ final class MinimapOverlay {
             context.getMatrices().pop();
             if (!m.onEdge()) label(context, mc, p.name(), x, y - 11);
         }
+    }
+
+    /** Villager clothes, hats and horse markings live in separate textures. */
+    private static List<Identifier> layers(Entity e) {
+        if (e instanceof HorseEntity horse) {
+            String marking = switch (horse.getMarking().name()) {
+                case "WHITE" -> "white";
+                case "WHITE_FIELD" -> "whitefield";
+                case "WHITE_DOTS" -> "whitedots";
+                case "BLACK_DOTS" -> "blackdots";
+                default -> null;
+            };
+            return marking == null ? List.of()
+                : List.of(Identifier.ofVanilla("textures/entity/horse/horse_markings_" + marking + ".png"));
+        }
+        if (!(e instanceof VillagerEntity villager) || villager.isBaby()) return List.of();
+        var data = villager.getVillagerData();
+        String type = Registries.VILLAGER_TYPE.getId(data.getType()).getPath();
+        String job = Registries.VILLAGER_PROFESSION.getId(data.getProfession()).getPath();
+        Identifier clothes = Identifier.ofVanilla("textures/entity/villager/type/" + type + ".png");
+        if (job.equals("none")) return List.of(clothes);
+        return List.of(clothes, Identifier.ofVanilla("textures/entity/villager/profession/" + job + ".png"));
     }
 
     /** Heads shrink a little only when zoomed far out (zoom is blocks per pixel, up to 4). */

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "flagmap",
+  "version": "${version}",
+  "name": "FlagMap",
+  "description": "Minimapa circular, banderas de colores y waypoints.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.flagmap.fabric.FlagMapFabric"
+    ],
+    "client": [
+      "dev.flagmap.fabric.FlagMapFabricClient"
+    ]
+  },
+  "mixins": [
+    "flagmap.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

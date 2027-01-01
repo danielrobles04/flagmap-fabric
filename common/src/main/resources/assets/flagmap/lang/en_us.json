@@ -1,0 +1,8 @@
+{
+  "block.flagmap.flag": "Flag",
+  "screen.flagmap.title": "Flags and waypoints",
+  "screen.flagmap.name": "Name",
+  "key.flagmap.zoom": "Zoom minimap",
+  "key.flagmap.add": "Hold: plant flag",
+  "category.flagmap": "FlagMap"
+}
